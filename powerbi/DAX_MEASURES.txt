@@ -1,0 +1,248 @@
+-- =====================================================
+-- DAX MEASURES FOR POWER BI
+-- Copy and paste these into Power BI Desktop
+-- =====================================================
+
+-- =====================================================
+-- Basic Measures
+-- =====================================================
+
+-- Total Records
+Total Records = COUNTROWS(v_wait_times_powerbi)
+
+-- Average Wait Time (50th Percentile)
+Avg Wait Time (50th Percentile) = 
+CALCULATE(
+    AVERAGE(v_wait_times_powerbi[indicator_result]),
+    v_wait_times_powerbi[metric_name] = "50th_Percentile",
+    v_wait_times_powerbi[indicator_result] > 0
+)
+
+-- Average Wait Time (90th Percentile)
+Avg Wait Time (90th Percentile) = 
+CALCULATE(
+    AVERAGE(v_wait_times_powerbi[indicator_result]),
+    v_wait_times_powerbi[metric_name] = "90th_Percentile",
+    v_wait_times_powerbi[indicator_result] > 0
+)
+
+-- Median Wait Time
+Median Wait Time = 
+CALCULATE(
+    MEDIAN(v_wait_times_powerbi[indicator_result]),
+    v_wait_times_powerbi[metric_name] = "50th_Percentile",
+    v_wait_times_powerbi[indicator_result] > 0
+)
+
+-- Target Compliance Percentage
+Target Compliance % = 
+CALCULATE(
+    AVERAGE(v_wait_times_powerbi[indicator_result]),
+    v_wait_times_powerbi[metric_name] = "Percent_Meeting_Benchmark"
+)
+
+-- =====================================================
+-- Time Intelligence Measures
+-- =====================================================
+
+-- Previous Year Value
+Previous Year Value = 
+CALCULATE(
+    [Avg Wait Time (50th Percentile)],
+    SAMEPERIODLASTYEAR(v_wait_times_powerbi[data_year])
+)
+
+-- Year-over-Year Change
+YoY Change = 
+[Avg Wait Time (50th Percentile)] - [Previous Year Value]
+
+-- Year-over-Year % Change
+YoY % Change = 
+DIVIDE(
+    [YoY Change],
+    [Previous Year Value],
+    0
+) * 100
+
+-- 3-Year Moving Average
+3-Year Moving Average = 
+AVERAGEX(
+    DATESINPERIOD(
+        v_wait_times_powerbi[data_year],
+        MAX(v_wait_times_powerbi[data_year]),
+        -3,
+        YEAR
+    ),
+    [Avg Wait Time (50th Percentile)]
+)
+
+-- =====================================================
+-- Statistical Measures
+-- =====================================================
+
+-- Standard Deviation
+Std Dev Wait Time = 
+CALCULATE(
+    STDEV.P(v_wait_times_powerbi[indicator_result]),
+    v_wait_times_powerbi[metric_name] = "50th_Percentile",
+    v_wait_times_powerbi[indicator_result] > 0
+)
+
+-- Minimum Wait Time
+Min Wait Time = 
+CALCULATE(
+    MIN(v_wait_times_powerbi[indicator_result]),
+    v_wait_times_powerbi[metric_name] = "50th_Percentile",
+    v_wait_times_powerbi[indicator_result] > 0
+)
+
+-- Maximum Wait Time
+Max Wait Time = 
+CALCULATE(
+    MAX(v_wait_times_powerbi[indicator_result]),
+    v_wait_times_powerbi[metric_name] = "50th_Percentile",
+    v_wait_times_powerbi[indicator_result] > 0
+)
+
+-- Range
+Wait Time Range = 
+[Max Wait Time] - [Min Wait Time]
+
+-- =====================================================
+-- Target Performance Measures
+-- =====================================================
+
+-- Target Value (50th Percentile)
+Target Value (50th) = 30
+
+-- Target Value (90th Percentile)
+Target Value (90th) = 90
+
+-- Gap from Target
+Gap from Target = 
+[Avg Wait Time (50th Percentile)] - [Target Value (50th)]
+
+-- Meets Target (50th Percentile)
+Meets Target (50th) = 
+IF(
+    [Avg Wait Time (50th Percentile)] <= [Target Value (50th)],
+    1,
+    0
+)
+
+-- Meets Target (90th Percentile)
+Meets Target (90th) = 
+IF(
+    [Avg Wait Time (90th Percentile)] <= [Target Value (90th)],
+    1,
+    0
+)
+
+-- Target Compliance Count
+Target Compliance Count = 
+CALCULATE(
+    COUNTROWS(v_wait_times_powerbi),
+    [Meets Target (50th)] = 1
+)
+
+-- Target Compliance Percentage
+Target Compliance % = 
+DIVIDE(
+    [Target Compliance Count],
+    [Total Records],
+    0
+) * 100
+
+-- =====================================================
+-- Comparative Measures
+-- =====================================================
+
+-- Provincial Rank (by Wait Time)
+Provincial Rank = 
+RANKX(
+    ALL(v_wait_times_powerbi[province_name]),
+    [Avg Wait Time (50th Percentile)],
+    ,
+    ASC,
+    DENSE
+)
+
+-- Procedure Rank (by Wait Time)
+Procedure Rank = 
+RANKX(
+    ALL(v_wait_times_powerbi[procedure_name]),
+    [Avg Wait Time (50th Percentile)],
+    ,
+    DESC,
+    DENSE
+)
+
+-- Difference from Average
+Difference from Average = 
+[Avg Wait Time (50th Percentile)] - 
+CALCULATE(
+    [Avg Wait Time (50th Percentile)],
+    ALL(v_wait_times_powerbi[province_name])
+)
+
+-- =====================================================
+-- Filter Context Measures
+-- =====================================================
+
+-- Selected Province Count
+Selected Province Count = 
+DISTINCTCOUNT(v_wait_times_powerbi[province_name])
+
+-- Selected Procedure Count
+Selected Procedure Count = 
+DISTINCTCOUNT(v_wait_times_powerbi[procedure_name])
+
+-- Selected Year Range
+Selected Year Range = 
+VAR MinYear = MIN(v_wait_times_powerbi[data_year])
+VAR MaxYear = MAX(v_wait_times_powerbi[data_year])
+RETURN
+    IF(
+        MinYear = MaxYear,
+        MinYear & "",
+        MinYear & " - " & MaxYear
+    )
+
+-- =====================================================
+-- Calculation Measures
+-- =====================================================
+
+-- Percentage of Total
+% of Total = 
+DIVIDE(
+    [Avg Wait Time (50th Percentile)],
+    CALCULATE(
+        [Avg Wait Time (50th Percentile)],
+        ALLSELECTED()
+    ),
+    0
+) * 100
+
+-- Weighted Average (by Volume)
+Weighted Avg Wait Time = 
+VAR TotalVolume = 
+    CALCULATE(
+        SUM(v_wait_times_powerbi[indicator_result]),
+        v_wait_times_powerbi[metric_name] = "Volume"
+    )
+VAR WeightedSum = 
+    SUMX(
+        FILTER(
+            v_wait_times_powerbi,
+            v_wait_times_powerbi[metric_name] = "50th_Percentile"
+        ),
+        v_wait_times_powerbi[indicator_result] * 
+        CALCULATE(
+            SUM(v_wait_times_powerbi[indicator_result]),
+            v_wait_times_powerbi[metric_name] = "Volume",
+            SAMEPERIODLASTYEAR(v_wait_times_powerbi[data_year])
+        )
+    )
+RETURN
+    DIVIDE(WeightedSum, TotalVolume, 0)
+

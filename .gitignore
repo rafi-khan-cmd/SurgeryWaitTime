@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Logs
+*.log
+etl_output.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Power BI temporary files (keep .pbix files!)
+*.pbix.bak
+*.pbit
+*.pbix.tmp
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Data files - Exclude large/intermediate files
+# Database file (3.6MB - optional, uncomment to exclude)
+# *.db
+
+# Excel source file (large - exclude if not allowed by license)
+*.xlsx
+
+# Intermediate CSV files (keep only final export)
+data/processed/01_*.csv
+data/processed/02_*.csv
+data/processed/03_*.csv
+# Keep powerbi_export.csv (needed for reference)
+!data/processed/powerbi_export.csv
+!data/processed/powerbi_summary.txt
+
+# Outputs - Exclude generated report files (keep structure)
+outputs/reports/*.csv
+outputs/visualizations/*.png
+# Keep presentations
+!outputs/presentations/*.pptx
+
+# Keep these important files:
+!powerbi/*.pbix
+

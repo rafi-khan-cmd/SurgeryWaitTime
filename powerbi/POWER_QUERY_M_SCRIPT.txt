@@ -1,0 +1,79 @@
+-- =====================================================
+-- POWER QUERY M SCRIPT FOR SQLITE CONNECTION
+-- Copy this into Power BI Desktop's Power Query Editor
+-- =====================================================
+
+-- Step 1: In Power BI Desktop
+-- Get Data → More... → Other → SQLite database
+-- OR use ODBC connection
+
+-- Step 2: In Power Query Editor, go to Advanced Editor
+-- Replace the code with the following:
+
+let
+    Source = Sql.Database("localhost", "surgery_wait_times.db", [CreateNavigationProperties=false]),
+    v_wait_times_powerbi = Source{[Schema="",Item="v_wait_times_powerbi"]}[Data],
+    
+    -- Data Type Transformations
+    #"Changed Type" = Table.TransformColumnTypes(
+        v_wait_times_powerbi,
+        {
+            {"fact_id", Int64.Type},
+            {"province_name", type text},
+            {"province_code", type text},
+            {"procedure_name", type text},
+            {"procedure_category", type text},
+            {"data_year", Int64.Type},
+            {"fiscal_year", type text},
+            {"quarter", Int64.Type},
+            {"metric_name", type text},
+            {"unit_of_measurement", type text},
+            {"indicator_result", type number},
+            {"reporting_level", type text},
+            {"region", type text},
+            {"is_outlier", Int64.Type}
+        }
+    ),
+    
+    -- Remove null indicator results (optional)
+    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each [indicator_result] <> null),
+    
+    -- Add calculated columns if needed
+    #"Added Custom Column" = Table.AddColumn(
+        #"Filtered Rows", 
+        "Wait Time Category", 
+        each if [indicator_result] < 30 then "Under 30 days"
+            else if [indicator_result] < 60 then "30-59 days"
+            else if [indicator_result] < 90 then "60-89 days"
+            else if [indicator_result] < 180 then "90-179 days"
+            else "180+ days"
+    ),
+    
+    -- Sort if needed
+    #"Sorted Rows" = Table.Sort(#"Added Custom Column",{{"data_year", Order.Ascending}})
+in
+    #"Sorted Rows"
+
+-- =====================================================
+-- ALTERNATIVE: Using File Path (if database is local file)
+-- =====================================================
+
+-- If connecting to SQLite file directly:
+let
+    Source = Odbc.DataSource(
+        "dsn=SQLite3 Datasource;database=C:\Path\To\database\surgery_wait_times.db",
+        [HierarchicalNavigation=true]
+    ),
+    Database = Source{[Name="surgery_wait_times",Kind="Database"]}[Data],
+    v_wait_times_powerbi = Database{[Schema="",Name="v_wait_times_powerbi"]}[Data]
+in
+    v_wait_times_powerbi
+
+-- =====================================================
+-- ALTERNATIVE: Import from CSV (if SQLite connection doesn't work)
+-- =====================================================
+
+-- Export data from SQLite to CSV first, then import:
+-- In Power BI: Get Data → Text/CSV
+-- Select the exported CSV file
+

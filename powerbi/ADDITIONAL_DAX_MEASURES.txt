@@ -1,0 +1,109 @@
+-- =====================================================
+-- ADDITIONAL DAX MEASURES FOR AVERAGE WAIT TIME
+-- By Procedure Category and Province
+-- =====================================================
+
+-- IMPORTANT: Replace "powerbi_export" with your actual table name
+-- (Check the Fields panel in Power BI to see your table name)
+
+-- =====================================================
+-- Average Wait Time Measures
+-- =====================================================
+
+-- Overall Average Wait Time (50th Percentile)
+-- This will automatically group by whatever dimension you use in visuals
+Avg Wait Time Overall = 
+AVERAGE(powerbi_export[wait_time_50th_percentile])
+
+-- Average Wait Time by Procedure Category
+-- Use this in visuals with procedure_category
+Avg Wait Time by Category = 
+AVERAGE(powerbi_export[wait_time_50th_percentile])
+
+-- Average Wait Time by Province
+-- Use this in visuals with province_name
+Avg Wait Time by Province = 
+AVERAGE(powerbi_export[wait_time_50th_percentile])
+
+-- Average Wait Time by Procedure Category (with context)
+-- This explicitly calculates average grouped by category
+Avg Wait Time Category = 
+CALCULATE(
+    AVERAGE(powerbi_export[wait_time_50th_percentile]),
+    ALLEXCEPT(powerbi_export, powerbi_export[procedure_category])
+)
+
+-- Average Wait Time by Province (with context)
+-- This explicitly calculates average grouped by province
+Avg Wait Time Province = 
+CALCULATE(
+    AVERAGE(powerbi_export[wait_time_50th_percentile]),
+    ALLEXCEPT(powerbi_export, powerbi_export[province_name])
+)
+
+-- =====================================================
+-- Weighted Averages (if you want to weight by volume)
+-- =====================================================
+
+-- Weighted Average by Procedure Category
+-- Weights by volume_cases if available
+Weighted Avg by Category = 
+DIVIDE(
+    SUMX(
+        powerbi_export,
+        powerbi_export[wait_time_50th_percentile] * powerbi_export[volume_cases]
+    ),
+    SUM(powerbi_export[volume_cases]),
+    0
+)
+
+-- Weighted Average by Province
+Weighted Avg by Province = 
+DIVIDE(
+    SUMX(
+        powerbi_export,
+        powerbi_export[wait_time_50th_percentile] * powerbi_export[volume_cases]
+    ),
+    SUM(powerbi_export[volume_cases]),
+    0
+)
+
+-- =====================================================
+-- Average Wait Time for 90th Percentile
+-- =====================================================
+
+-- Average 90th Percentile by Category
+Avg 90th Percentile by Category = 
+AVERAGE(powerbi_export[wait_time_90th_percentile])
+
+-- Average 90th Percentile by Province
+Avg 90th Percentile by Province = 
+AVERAGE(powerbi_export[wait_time_90th_percentile])
+
+-- =====================================================
+-- Count Measures (useful for context)
+-- =====================================================
+
+-- Count of Records by Category
+Count by Category = 
+COUNTROWS(powerbi_export)
+
+-- Count of Records by Province
+Count by Province = 
+COUNTROWS(powerbi_export)
+
+-- =====================================================
+-- USAGE INSTRUCTIONS
+-- =====================================================
+
+-- 1. Copy the measure you need
+-- 2. In Power BI: Modeling tab → New Measure
+-- 3. Paste the DAX code
+-- 4. Replace "powerbi_export" with your actual table name
+-- 5. Press Enter
+
+-- For visuals:
+-- - Use "Avg Wait Time by Category" with procedure_category in X-axis
+-- - Use "Avg Wait Time by Province" with province_name in X-axis
+-- - The measure will automatically calculate the average for each group
+

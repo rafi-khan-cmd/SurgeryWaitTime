@@ -1,0 +1,42 @@
+Power BI Export Summary
+==================================================
+
+Total Records: 2,800
+Provinces: 10
+Procedures: 14
+Years: 2008 - 2024
+
+Columns (33):
+  - province_name
+  - province_code
+  - procedure_name
+  - procedure_category
+  - data_year
+  - fiscal_year
+  - quarter
+  - wait_time_50th_percentile
+  - wait_time_90th_percentile
+  - percent_meeting_benchmark
+  - volume_cases
+  - wait_time_category
+  - meets_50th_target
+  - meets_90th_target
+  - gap_from_50th_target
+  - gap_from_90th_target
+  - percentile_spread
+  - prev_year_50th
+  - yoy_change_50th
+  - yoy_pct_change_50th
+  - prev_year_90th
+  - yoy_change_90th
+  - yoy_pct_change_90th
+  - provincial_rank_50th
+  - provincial_rank_90th
+  - moving_avg_3yr_50th
+  - trend_50th
+  - performance_score_50th
+  - is_latest_year
+  - years_since_2008
+  - reporting_level
+  - region
+  - is_outlier
