@@ -1,28 +1,18 @@
-# Advanced Surgery Wait Time Analytics Platform
-
-> **A Comprehensive Data Analytics Project Showcasing End-to-End Analytics Capabilities**
+# Surgery Wait Time Analytics
 
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
 [![SQL](https://img.shields.io/badge/SQL-SQLite-green.svg)](https://www.sqlite.org/)
 [![PowerBI](https://img.shields.io/badge/Power%20BI-Desktop-orange.svg)](https://powerbi.microsoft.com/)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-## Project Overview
+## Overview
 
-An enterprise-level data analytics solution analyzing surgery wait times for priority procedures across Canada (2008-2024). This project demonstrates advanced data analyst skills including ETL processes, statistical analysis, SQL data warehousing, and comprehensive business intelligence visualization.
+Analysis of surgery wait times for priority procedures across Canada (2008-2024). Includes ETL pipeline, SQL database design, Power BI dashboards, and statistical analysis.
 
-### 📊 Power BI Dashboard
+### Power BI Dashboard
 
-**Complete Power BI Dashboard Available:**
 - **File**: `powerbi/surgery_wait_times_dashboard.pbix`
-- **To View**: Download and open in Power BI Desktop (free download from Microsoft)
-- **Features**: 8+ dashboard pages with comprehensive visualizations, KPIs, and interactive filters
-
-**Alternative Dashboards:**
-- **Streamlit Dashboard**: See `dashboard.py` (free online deployment, works on Mac)
-- **Power BI Resources**: See `powerbi/` folder for DAX measures, guides, and scripts
-  - **Mac Users**: See `POWERBI_ON_MAC_SOLUTIONS.md` for Windows VM setup (free options available)
-  - **Quick Setup**: See `QUICK_WINDOWS_SETUP.md` for fastest path to Power BI
+- **View**: Download and open in Power BI Desktop
+- **Alternative**: Streamlit dashboard available in `dashboard.py`
 
 ## Tech Stack
 
@@ -105,15 +95,14 @@ python src/etl/05_transform_and_load.py
 python src/etl/06_data_profiling.py
 ```
 
-## Key Features
+## Features
 
-- **Comprehensive ETL Pipeline**: Automated data extraction, cleaning, validation, and loading
-- **Star Schema Database**: Optimized dimensional modeling for analytical queries
-- **Statistical Analysis**: Descriptive statistics, hypothesis testing, correlation analysis
-- **Advanced SQL Queries**: Complex analytical views with window functions, CTEs
-- **Power BI Integration**: Detailed guide for creating 8+ dashboard pages
-- **Executive Presentation**: PowerPoint guide with structure and content recommendations
-- **Complete Documentation**: Schema docs, SQL documentation, analysis reports, user guides
+- ETL pipeline for data processing
+- Star schema database design
+- Statistical analysis and reporting
+- SQL analytical views
+- Power BI dashboards
+- Executive presentation
 
 ## Skills Demonstrated
 

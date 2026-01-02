@@ -1,6 +1,5 @@
 -- =====================================================
 -- Analytical Views for Surgery Wait Time Analytics
--- Comprehensive views for Power BI and analytical queries
 -- =====================================================
 
 -- View: Wait Time Summary

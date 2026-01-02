@@ -1,7 +1,5 @@
 # Surgery Wait Time Analytics - Project Summary
 
-**A Comprehensive Data Analytics Project Showcasing End-to-End Analytics Capabilities**
-
 ---
 
 ## Project Overview
@@ -42,7 +40,7 @@ Excel Source → Python ETL → SQL Database (Star Schema) → Power BI Dashboar
 ### 1. ETL Pipeline (Python)
 - **6 Scripts** for complete data processing workflow
 - Automated data extraction from Excel
-- Comprehensive data cleaning and validation
+- Data cleaning and validation
 - Statistical analysis and data profiling
 - Error handling and logging
 
@@ -62,7 +60,7 @@ Excel Source → Python ETL → SQL Database (Star Schema) → Power BI Dashboar
 - Statistical summaries and outlier detection
 
 ### 4. Power BI Dashboards
-- **8 Dashboard Pages** with comprehensive visualizations
+- Multiple dashboard pages with visualizations
 - Executive summary with KPIs
 - Statistical analysis dashboard
 - Provincial analysis with drill-down
@@ -152,7 +150,7 @@ Excel Source → Python ETL → SQL Database (Star Schema) → Power BI Dashboar
 
 ### Professional Skills
 ✅ **Project Management**: End-to-end project delivery  
-✅ **Documentation**: Comprehensive technical documentation  
+✅ **Documentation**: Technical documentation  
 ✅ **Communication**: Executive presentations, insights delivery  
 ✅ **Problem Solving**: Analytical thinking, root cause analysis  
 ✅ **Attention to Detail**: Data quality, validation, testing  
@@ -182,7 +180,7 @@ Excel Source → Python ETL → SQL Database (Star Schema) → Power BI Dashboar
 ## Code Quality
 
 - **Modular Design**: Separated concerns, reusable components
-- **Error Handling**: Comprehensive error handling and logging
+- **Error Handling**: Error handling and logging
 - **Documentation**: Well-documented code and processes
 - **Best Practices**: Follows industry standards
 - **Version Control**: Git repository with proper structure
@@ -199,7 +197,7 @@ SurgeryWaitTime/
 ├── src/utils/            # Utility functions
 ├── database/             # SQLite database
 ├── outputs/              # Reports and visualizations
-├── docs/                 # Comprehensive documentation
+├── docs/                 # Documentation
 └── README.md             # Project overview
 ```
 
@@ -216,7 +214,7 @@ SurgeryWaitTime/
 
 ## Conclusion
 
-This project demonstrates comprehensive data analytics capabilities from data ingestion to insights delivery. It showcases technical proficiency in Python, SQL, and Power BI, along with strong analytical thinking and business communication skills.
+This project covers the full analytics workflow from data ingestion to insights delivery, using Python, SQL, and Power BI.
 
 **Perfect for Data Analyst positions requiring:**
 - ETL and data pipeline experience

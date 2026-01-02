@@ -64,7 +64,7 @@ def profile_table(engine, table_name):
         return profile
 
 def generate_data_profiling_report(engine):
-    """Generate comprehensive data profiling report"""
+    """Generate data profiling report"""
     logger.info("Generating data profiling report...")
     
     # Get all tables
@@ -79,7 +79,7 @@ def generate_data_profiling_report(engine):
             profile = profile_table(engine, table)
             profiles[table] = profile
             
-            # Create detailed profile report for each table
+            # Create profile report for each table
             profile_report = {
                 'Table_Name': [table],
                 'Row_Count': [profile['row_count']],

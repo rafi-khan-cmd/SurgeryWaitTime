@@ -22,7 +22,7 @@ plt.style.use('seaborn-v0_8')
 sns.set_palette("husl")
 
 def calculate_descriptive_statistics(df):
-    """Calculate comprehensive descriptive statistics"""
+    """Calculate descriptive statistics"""
     logger.info("Calculating descriptive statistics...")
     
     if 'Indicator_result' not in df.columns:
@@ -172,7 +172,7 @@ def analyze_by_group(df, group_by_col, value_col='Indicator_result'):
     return grouped_stats
 
 def create_statistical_summary(df):
-    """Create comprehensive statistical summary"""
+    """Create statistical summary"""
     logger.info("Creating statistical summary...")
     
     summary_results = {}

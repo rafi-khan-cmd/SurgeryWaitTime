@@ -1,6 +1,5 @@
 """
 Create PowerPoint Executive Presentation for Surgery Wait Time Analytics
-Generates a comprehensive presentation with actual data from the analysis
 """
 import pandas as pd
 from pathlib import Path

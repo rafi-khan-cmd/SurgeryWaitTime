@@ -3,7 +3,7 @@
 -- By Procedure Category and Province
 -- =====================================================
 
--- IMPORTANT: Replace "powerbi_export" with your actual table name
+-- Replace "powerbi_export" with your actual table name
 -- (Check the Fields panel in Power BI to see your table name)
 
 -- =====================================================
