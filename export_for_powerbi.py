@@ -31,7 +31,7 @@ def export_for_powerbi():
         df = pd.read_sql(query, engine)
         
         if df.empty:
-            print("⚠️  No data found. Please run the ETL pipeline first:")
+            print(" No data found. Please run the ETL pipeline first:")
             print("   python run_etl_pipeline.py")
             return
         
@@ -201,7 +201,7 @@ def export_for_powerbi():
         output_file = PROCESSED_DATA_DIR / "powerbi_export.csv"
         df_final.to_csv(output_file, index=False)
         
-        print(f"✅ Data exported successfully!")
+        print(f"Data exported successfully!")
         print(f"   File: {output_file}")
         print(f"   Records: {len(df_final):,}")
         print(f"   Columns: {len(df_final.columns)}")
@@ -209,7 +209,7 @@ def export_for_powerbi():
         print(f"   Procedures: {df_final['procedure_name'].nunique()}")
         print(f"   Years: {df_final['data_year'].min():.0f} - {df_final['data_year'].max():.0f}")
         
-        print(f"\n📊 Key Columns Added:")
+        print(f"\nKey Columns Added:")
         print(f"   - wait_time_50th_percentile (median wait time)")
         print(f"   - wait_time_90th_percentile (90th percentile wait time)")
         print(f"   - wait_time_category (binned categories)")
@@ -220,7 +220,7 @@ def export_for_powerbi():
         print(f"   - performance_score_50th (0-100 score)")
         print(f"   - moving_avg_3yr_50th (3-year moving average)")
         
-        print(f"\n📊 Next steps:")
+        print(f"\nNext steps:")
         print(f"   1. Open Power BI Desktop")
         print(f"   2. Get Data → Text/CSV")
         print(f"   3. Select: {output_file}")
@@ -242,7 +242,7 @@ def export_for_powerbi():
         print(f"   Summary saved to: {summary_file}")
         
     except Exception as e:
-        print(f"❌ Error: {str(e)}")
+        print(f"Error: {str(e)}")
         print("\nTroubleshooting:")
         print("  1. Make sure database exists: database/surgery_wait_times.db")
         print("  2. Run ETL pipeline first: python run_etl_pipeline.py")

@@ -18,7 +18,7 @@ from utils.config import DATABASE_URL
 # Page configuration
 st.set_page_config(
     page_title="Surgery Wait Time Analytics",
-    page_icon="🏥",
+    page_icon="",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -59,18 +59,18 @@ def load_data():
 
 def main():
     # Header
-    st.markdown('<p class="main-header">🏥 Surgery Wait Time Analytics</p>', unsafe_allow_html=True)
+    st.markdown('<p class="main-header">Surgery Wait Time Analytics</p>', unsafe_allow_html=True)
     st.markdown("### Canada 2008-2024 | Priority Procedures Analysis")
     
     # Load data
     df = load_data()
     
     if df.empty:
-        st.warning("⚠️ No data found. Please run the ETL pipeline first: `python run_etl_pipeline.py`")
+        st.warning("No data found. Please run the ETL pipeline first: `python run_etl_pipeline.py`")
         return
     
     # Sidebar filters
-    st.sidebar.header("📊 Filters")
+    st.sidebar.header("Filters")
     
     # Province filter
     provinces = ['All'] + sorted(df['province_name'].dropna().unique().tolist())
@@ -104,7 +104,7 @@ def main():
     
     # KPI Metrics
     st.markdown("---")
-    st.markdown("## 📈 Key Performance Indicators")
+    st.markdown("## Key Performance Indicators")
     
     kpi_col1, kpi_col2, kpi_col3, kpi_col4 = st.columns(4)
     
@@ -126,11 +126,11 @@ def main():
     
     # Tabs for different analyses
     tab1, tab2, tab3, tab4, tab5 = st.tabs([
-        "📊 Overview", 
-        "🗺️ Provincial Analysis", 
-        "🏥 Procedure Analysis", 
-        "📈 Trends", 
-        "📋 Data Explorer"
+        "Overview", 
+        "Provincial Analysis", 
+        "Procedure Analysis", 
+        "Trends", 
+        "Data Explorer"
     ])
     
     with tab1:
@@ -280,7 +280,7 @@ def main():
             # Download button
             csv = display_df.to_csv(index=False)
             st.download_button(
-                label="📥 Download Data as CSV",
+                label="Download Data as CSV",
                 data=csv,
                 file_name="surgery_wait_times.csv",
                 mime="text/csv"

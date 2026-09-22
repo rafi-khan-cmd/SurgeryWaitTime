@@ -19,13 +19,13 @@ def run_script(script_path):
             capture_output=False,
             text=True
         )
-        print(f"\n✓ {script_path.name} completed successfully\n")
+        print(f"\n{script_path.name} completed successfully\n")
         return True
     except subprocess.CalledProcessError as e:
-        print(f"\n✗ {script_path.name} failed with error code {e.returncode}\n")
+        print(f"\n{script_path.name} failed with error code {e.returncode}\n")
         return False
     except Exception as e:
-        print(f"\n✗ Error running {script_path.name}: {str(e)}\n")
+        print(f"\nError running {script_path.name}: {str(e)}\n")
         return False
 
 def main():
